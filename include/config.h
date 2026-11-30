@@ -16,7 +16,8 @@ namespace Config{
     constexpr uint8_t PIN_FLUX_SENSOR = 32;
     constexpr uint8_t PIN_TEMP_SENSOR = 33;
     constexpr uint8_t PIN_SERVO_VAZAO = 19;
-    constexpr uint8_t PIN_SERVO_QF =    18;
+    constexpr uint8_t PIN_SERVO_QUENTE = 18;
+    constexpr uint8_t PIN_SERVO_FRIA =   4;
     constexpr uint8_t PIN_SSR =         17;
     constexpr uint8_t LCD_ADDR =        0x27;
     constexpr uint8_t PIN_ON_OFF =      25;

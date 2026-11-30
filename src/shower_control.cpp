@@ -15,7 +15,7 @@ Controller::Controller():
 
     leitor_temp(Config::PIN_TEMP_SENSOR, temp_fria, temp_quente, temp_mista),
 
-    valvulas(output_mix, input_vazao, Config::PIN_SERVO_QF, Config::PIN_SERVO_VAZAO),
+    valvulas(output_mix, input_vazao, Config::PIN_SERVO_QUENTE, Config::PIN_SERVO_FRIA, Config::PIN_SERVO_VAZAO),
 
     display(Config::LCD_ADDR, Config::COLUNAS_DISPLAY, Config::LINHAS_DISPLAY),
 
