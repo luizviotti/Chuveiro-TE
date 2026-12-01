@@ -27,6 +27,10 @@ void LeitorTemperatura::atualizarTemperatura(){
         float mista = sensores.getTempC(sensor_misto);
         aguardandoConversao = false;
 
+        bruta_fria = fria;
+        bruta_quente = quente;
+        bruta_mista = mista;
+
         leitura_valida = fria != DEVICE_DISCONNECTED_C
                       && quente != DEVICE_DISCONNECTED_C
                       && mista != DEVICE_DISCONNECTED_C;

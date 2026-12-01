@@ -28,6 +28,10 @@ class LeitorTemperatura{
         bool aguardandoConversao = false;           ///< Booleano de conversão
         bool leitura_valida = false;                ///< Última leitura completa e sem sensores desconectados
 
+        float bruta_fria = DEVICE_DISCONNECTED_C;   ///< Última leitura bruta do sensor frio (pode ser -127 °C)
+        float bruta_quente = DEVICE_DISCONNECTED_C; ///< Última leitura bruta do sensor quente (pode ser -127 °C)
+        float bruta_mista = DEVICE_DISCONNECTED_C;  ///< Última leitura bruta do sensor misto (pode ser -127 °C)
+
     public:
         /**
          * @brief Construtor de LeitorTemperatura em memória
@@ -54,6 +58,14 @@ class LeitorTemperatura{
          * Enquanto false o sistema não deve acionar a resistência.
          */
         bool leituraValida() const;
+
+        /**
+         * @brief Últimas leituras brutas de cada sensor, para diagnóstico (display/serial).
+         * Retornam DEVICE_DISCONNECTED_C (-127 °C) se o sensor não respondeu. Não usar no controle.
+         */
+        float brutaFria() const { return bruta_fria; }
+        float brutaQuente() const { return bruta_quente; }
+        float brutaMista() const { return bruta_mista; }
 
 };
 

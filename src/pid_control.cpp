@@ -1,4 +1,5 @@
 #include "pid_control.h"
+#include "config.h"
 
 
 ControlePID::ControlePID(
@@ -20,10 +21,10 @@ ControlePID::ControlePID(
 
 void ControlePID::begin(){
     pidControleDeResistencia.SetOutputLimits(0, 100); //100 significa potencia máxima
-    pidControleDeResistencia.SetSampleTime(100); //sample time maior, o proprio controle burst fire vai demorar mais que isso. nao faz sentido computar todo loop.
+    pidControleDeResistencia.SetSampleTime(Config::SAMPLE_TIME_HEAT_MS); //limitado pela taxa de leitura dos DS18B20 (ver config.h)
 
     pidControleDeValvulas.SetOutputLimits(0, 100); //100 significa valvula quente 100% aberta, frio 100%fechada
-    pidControleDeValvulas.SetSampleTime(20); //sample time menor, pois o controle via misturas já é mais volátil.
+    pidControleDeValvulas.SetSampleTime(Config::SAMPLE_TIME_MIX_MS); //limitado pela taxa de leitura dos DS18B20 (ver config.h)
 }
 
 void ControlePID::desligar(){

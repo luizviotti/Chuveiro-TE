@@ -45,7 +45,12 @@ class LeitorVazao{
         /**
          * @brief retorna true caso a vazão atual seja segura para ativar a resistência
          */
-        bool vazaoSegura();  
+        bool vazaoSegura();
+
+        /**
+         * @brief Última vazão calculada, em L/min (atualizada a cada ~1 s)
+         */
+        float getVazao() const { return vazao_Lmin; }
 };
 
 #endif

@@ -15,9 +15,9 @@ namespace Config{
     constexpr uint8_t PIN_TEMP_POT =    35;
     constexpr uint8_t PIN_FLUX_SENSOR = 32;
     constexpr uint8_t PIN_TEMP_SENSOR = 33;
-    constexpr uint8_t PIN_SERVO_VAZAO = 19;
+    constexpr uint8_t PIN_SERVO_VAZAO = 4;
     constexpr uint8_t PIN_SERVO_QUENTE = 18;
-    constexpr uint8_t PIN_SERVO_FRIA =   4;
+    constexpr uint8_t PIN_SERVO_FRIA =   19;
     constexpr uint8_t PIN_SSR =         17;
     constexpr uint8_t LCD_ADDR =        0x27;
     constexpr uint8_t PIN_ON_OFF =      25;
@@ -30,6 +30,12 @@ namespace Config{
     constexpr double KP_MIX = 1;
     constexpr double KI_MIX = 1;
     constexpr double KD_MIX = 1;
+
+    //Sample time dos PID. Os DS18B20 só entregam leitura nova a cada ~400 ms (11 bits) e a cápsula
+    //tem atraso térmico de segundos: computar mais rápido que isso só acumula integral sobre leitura velha.
+    //A br3ttb/PID escala Ki e Kd pelo sample time, então os ganhos ficam em unidades por segundo.
+    constexpr unsigned long SAMPLE_TIME_MIX_MS = 1000;
+    constexpr unsigned long SAMPLE_TIME_HEAT_MS = 1000;
 
     //Configurações do PID de aquecimento
     constexpr double KP_HEAT = 1;
